@@ -229,16 +229,19 @@ export function Dashboard() {
                   met à jour en environ une minute.
                 </Text>
               </Stack>
-              <Button
-                as="a"
-                href={SITE}
-                target="_blank"
-                rel="noreferrer"
-                text="Ouvrir jprunier.com"
-                iconRight={ArrowUpRight}
-                mode="ghost"
-                padding={4}
-              />
+              <Flex gap={2} wrap="wrap">
+                <Button as="a" href="/admin" text="Éditeur visuel" tone="primary" padding={4} />
+                <Button
+                  as="a"
+                  href={SITE}
+                  target="_blank"
+                  rel="noreferrer"
+                  text="Ouvrir jprunier.com"
+                  iconRight={ArrowUpRight}
+                  mode="ghost"
+                  padding={4}
+                />
+              </Flex>
             </Flex>
           </Card>
 

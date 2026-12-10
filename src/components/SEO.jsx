@@ -59,7 +59,25 @@ export default function SEO() {
   );
 }
 
+/** Route -> key of content.seo (title and description edited in the CMS). */
+function seoKeyFor(pathname) {
+  if (pathname === '/' || pathname === '') return 'home';
+  if (pathname.startsWith('/services')) return 'services';
+  if (pathname.startsWith('/news')) return 'news';
+  if (pathname.startsWith('/contact')) return 'contact';
+  return 'home';
+}
+
 function getMetaForRoute(pathname, content, isFr) {
+  const edited = content?.seo?.[seoKeyFor(pathname)];
+  if (edited?.title) {
+    const fallback = getDefaultMetaForRoute(pathname, isFr);
+    return { title: edited.title, description: edited.description || fallback.description };
+  }
+  return getDefaultMetaForRoute(pathname, isFr);
+}
+
+function getDefaultMetaForRoute(pathname, isFr) {
   const fallbackTitle = isFr
     ? 'JPrunier Inc. — Crestron Service Provider | Intégration AV & IA'
     : 'JPrunier Inc. — Crestron Service Provider | AV & AI Integration';

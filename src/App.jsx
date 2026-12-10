@@ -12,7 +12,9 @@ import Contact from './pages/Contact';
 import News from './pages/News';
 import './styles/global.css';
 
-// Sanity Studio (content editor) at /admin, loaded only when visited
+// Visual editor ("Mon site") at /admin, full Sanity Studio at /admin/studio.
+// Both are loaded only when visited.
+const EditorPage = lazy(() => import('./editor/EditorPage'));
 const StudioPage = lazy(() => import('./studio/StudioPage'));
 
 function ServiceRedirect() {
@@ -22,9 +24,16 @@ function ServiceRedirect() {
 
 function App() {
   if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
+    const studio = window.location.pathname.startsWith('/admin/studio');
     return (
-      <Suspense fallback={<div style={{ padding: 40, fontFamily: 'system-ui' }}>Chargement de l’éditeur…</div>}>
-        <StudioPage />
+      <Suspense
+        fallback={
+          <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#0b1926', color: '#8b9aaa', fontFamily: 'system-ui' }}>
+            Chargement de l’éditeur…
+          </div>
+        }
+      >
+        {studio ? <StudioPage /> : <EditorPage />}
       </Suspense>
     );
   }

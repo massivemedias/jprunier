@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { Studio } from 'sanity'
 import { createConfig } from '../../studio/config'
 
-const config = createConfig('/admin')
+const config = createConfig('/admin/studio')
 
 /**
  * The site's global stylesheet (resets, h1/p/input styles) leaks into the
