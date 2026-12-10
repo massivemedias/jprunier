@@ -140,7 +140,69 @@
       "title": "Ready to Transform Your Environment?",
       "subtitle": "Let's discuss how JPrunier can enhance your space with intelligent AV solutions.",
       "button": "Schedule a Consultation"
-    }
+    },
+    "sections": [
+      {
+        "id": "gateway",
+        "name": "Technical gateway",
+        "visible": true
+      },
+      {
+        "id": "about",
+        "name": "About us",
+        "visible": true
+      },
+      {
+        "id": "values",
+        "name": "Company values",
+        "visible": true
+      },
+      {
+        "id": "technologies",
+        "name": "Technologies (partner logos)",
+        "visible": true
+      },
+      {
+        "id": "services",
+        "name": "Technology services",
+        "visible": true
+      },
+      {
+        "id": "audiovisual",
+        "name": "Audiovisual expertise",
+        "visible": true
+      },
+      {
+        "id": "aiav",
+        "name": "AI & AV convergence",
+        "visible": true
+      },
+      {
+        "id": "connecting",
+        "name": "Connecting spaces (accordion)",
+        "visible": true
+      },
+      {
+        "id": "expertise",
+        "name": "Expertise you can trust",
+        "visible": true
+      },
+      {
+        "id": "cta",
+        "name": "CTA banner",
+        "visible": true
+      },
+      {
+        "id": "sectors",
+        "name": "Industries",
+        "visible": true
+      },
+      {
+        "id": "discover",
+        "name": "Discover block",
+        "visible": true
+      }
+    ]
   },
   "about": {
     "intro_left": "Founded in Montreal in 2021, **JPrunier Inc.** specializes in the **programming, integration, and design of advanced technology systems** that bridge the worlds of audiovisual, information technology, and artificial intelligence.\n\nWe create **seamless connections between the digital and physical environments**, driven by performance, reliability, and simplicity of use.",
@@ -638,7 +700,44 @@
           "issuer": "QSC"
         }
       ]
-    }
+    },
+    "sections": [
+      {
+        "id": "csp",
+        "name": "Crestron CSP banner",
+        "visible": true
+      },
+      {
+        "id": "services",
+        "name": "Services (detail)",
+        "visible": true
+      },
+      {
+        "id": "crestron",
+        "name": "Crestron specialist",
+        "visible": true
+      },
+      {
+        "id": "brochure",
+        "name": "Brochure download",
+        "visible": true
+      },
+      {
+        "id": "aiav",
+        "name": "AI-AV bridge",
+        "visible": true
+      },
+      {
+        "id": "certifications",
+        "name": "Certifications",
+        "visible": true
+      },
+      {
+        "id": "warranty",
+        "name": "Warranty",
+        "visible": true
+      }
+    ]
   },
   "sectors": [
     {

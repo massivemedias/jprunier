@@ -5,7 +5,7 @@
  */
 import contentEn from '../src/data/content.json'
 import { uiStrings } from '../src/data/ui-strings.js'
-import { PAGE_DOCS, UI_DOC, augment, getPath, kindOf, localeTypeFor, HIDDEN_KEYS } from '../src/cms/model.js'
+import { PAGE_DOCS, UI_DOC, augment, getPath, kindOf, localeTypeFor, withoutKeys, HIDDEN_KEYS } from '../src/cms/model.js'
 import { legacyTypes } from './legacyTypes.js'
 
 /* French labels for the JSON keys. Unknown keys are humanized. */
@@ -27,6 +27,7 @@ const LABELS = {
   issuer: 'Émetteur', backgroundImage: 'Image de fond', image_url: 'Image de la bannière du service',
   mission: 'Mission', vision: 'Vision', values: 'Valeurs', linkedin: 'LinkedIn', github: 'GitHub', partners: 'Partenaires',
   company: 'Entreprise',
+  sections: 'Ordre des sections (glisser pour déplacer)', visible: 'Afficher cette section',
 }
 const humanize = (k) => LABELS[k] || k.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
 
@@ -67,6 +68,12 @@ function fieldFor(key, value, depth = 0) {
       return {
         ...base,
         type: 'array',
+        ...(key === 'sections'
+          ? {
+              description: 'Glisse les sections pour changer leur ordre sur la page. Décoche « Afficher » pour masquer une section.',
+              options: { disableActions: ['add', 'duplicate', 'remove', 'addBefore', 'addAfter', 'copy'] },
+            }
+          : {}),
         of: [
           {
             type: 'object',
@@ -156,7 +163,7 @@ const pageTypes = PAGE_DOCS.map((doc) => ({
   title: doc.title,
   type: 'document',
   fields: doc.fields.map((f) => {
-    const field = fieldFor(f.path[f.path.length - 1], getPath(content, f.path))
+    const field = fieldFor(f.path[f.path.length - 1], withoutKeys(getPath(content, f.path), f.omit))
     return {
       ...field,
       name: f.name,

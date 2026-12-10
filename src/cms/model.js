@@ -20,8 +20,9 @@ export const PAGE_DOCS = [
     title: 'Accueil',
     url: '/',
     fields: [
+      { name: 'sections', title: 'Ordre et affichage des sections', path: ['home', 'sections'] },
       { name: 'hero', title: 'Bannière du haut', path: ['hero', 'home'] },
-      { name: 'contenu', title: 'Contenu de la page', path: ['home'] },
+      { name: 'contenu', title: 'Contenu de la page', path: ['home'], omit: ['sections'] },
       { name: 'apropos', title: 'Section À propos', path: ['about'] },
       { name: 'secteurs', title: 'Secteurs d’activité', path: ['sectors'] },
     ],
@@ -31,8 +32,9 @@ export const PAGE_DOCS = [
     title: 'Services',
     url: '/services',
     fields: [
+      { name: 'sections', title: 'Ordre et affichage des sections', path: ['services', 'sections'] },
       { name: 'hero', title: 'Bannière du haut', path: ['hero', 'services'] },
-      { name: 'contenu', title: 'Contenu de la page', path: ['services'] },
+      { name: 'contenu', title: 'Contenu de la page', path: ['services'], omit: ['sections'] },
     ],
   },
   {
@@ -102,6 +104,14 @@ export function augment(content) {
   return c
 }
 
+/** Copy of an object without some keys (fields shown elsewhere in the editor). */
+export function withoutKeys(obj, keys) {
+  if (!keys?.length || !obj || typeof obj !== 'object' || Array.isArray(obj)) return obj
+  const out = { ...obj }
+  for (const k of keys) delete out[k]
+  return out
+}
+
 export function getPath(obj, path) {
   return path.reduce((o, k) => (o == null ? undefined : o[k]), obj)
 }
@@ -149,7 +159,7 @@ export function pageDocValues(doc, contentEn, contentFr) {
   const out = {}
   for (const f of doc.fields) {
     const last = f.path[f.path.length - 1]
-    out[f.name] = toSanity(last, getPath(en, f.path), getPath(fr, f.path))
+    out[f.name] = toSanity(last, withoutKeys(getPath(en, f.path), f.omit), withoutKeys(getPath(fr, f.path), f.omit))
   }
   return out
 }
