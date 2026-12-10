@@ -327,7 +327,7 @@ export default function ServiceDetail() {
                 </div>
               </motion.div>
               <motion.a
-                href={`${base}${service.brochure_download.file_url.replace(/^\//, '')}`}
+                href={/^https?:\/\//.test(service.brochure_download.file_url) ? service.brochure_download.file_url : `${base}${service.brochure_download.file_url.replace(/^\//, '')}`}
                 className="btn btn-primary brochure-btn"
                 target="_blank"
                 rel="noopener noreferrer"

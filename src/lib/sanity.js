@@ -18,9 +18,10 @@
 
 import { createClient } from '@sanity/client'
 import imageUrlBuilder from '@sanity/image-url'
+import { PROJECT_ID as CMS_PROJECT_ID, DATASET as CMS_DATASET, ALL_DOC_IDS, applyPageDocs } from '../cms/model.js'
 
-export const PROJECT_ID = '1zpbhz6g'
-export const DATASET = 'production'
+export const PROJECT_ID = CMS_PROJECT_ID
+export const DATASET = CMS_DATASET
 
 export const sanityClient = createClient({
   projectId: PROJECT_ID,
@@ -47,7 +48,7 @@ const HERO_PAGE_FIELDS = `
   subtitle,
   backgroundImage{ asset->{url, metadata{dimensions}}, hotspot, crop }
 `
-const CONTENT_QUERY = `{
+export const LEGACY_QUERY = `{
   "hero": *[_type == "hero" && _id == "hero"][0]{
     home{ ${HERO_PAGE_FIELDS} },
     services{ ${HERO_PAGE_FIELDS} },
@@ -98,7 +99,11 @@ const CONTENT_QUERY = `{
  *  can fall back to the baked JSON without UI flicker. */
 export async function fetchLiveContent() {
   try {
-    return await sanityClient.fetch(CONTENT_QUERY)
+    const [legacy, pages] = await Promise.all([
+      sanityClient.fetch(LEGACY_QUERY),
+      sanityClient.fetch('*[_id in $ids]', { ids: ALL_DOC_IDS }),
+    ])
+    return { ...legacy, pages }
   } catch (err) {
     if (import.meta.env.DEV) console.warn('[sanity] fetch failed:', err.message)
     return null
@@ -262,5 +267,6 @@ export function applyOverrides(baseContent, overrides, language) {
     }
   }
 
-  return next
+  // Page documents (the full CMS) win over everything above.
+  return applyPageDocs(next, overrides.pages, language)
 }

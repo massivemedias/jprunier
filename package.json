@@ -12,12 +12,15 @@
   "dependencies": {
     "@sanity/client": "^7.21.0",
     "@sanity/image-url": "^2.1.1",
+    "@sanity/locale-fr-fr": "^1.2.39",
     "framer-motion": "^12.35.2",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-helmet-async": "^3.0.0",
-    "react-router-dom": "^6.30.3"
+    "react-router-dom": "^6.30.3",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

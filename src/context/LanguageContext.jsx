@@ -8,6 +8,7 @@ import newsEn from '../data/news.json';
 import newsFr from '../data/news-fr.json';
 import { uiStrings } from '../data/ui-strings';
 import { fetchLiveContent, applyOverrides } from '../lib/sanity';
+import { uiFromDoc } from '../cms/model';
 
 const LanguageContext = createContext();
 
@@ -83,6 +84,7 @@ export function useContent() {
 }
 
 export function useT() {
-  const { language } = useLanguage();
-  return (key) => uiStrings[language]?.[key] || uiStrings.en[key] || key;
+  const { language, overrides } = useLanguage();
+  return (key) =>
+    uiFromDoc(overrides?.pages, key, language) || uiStrings[language]?.[key] || uiStrings.en[key] || key;
 }
