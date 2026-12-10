@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { useContent, useLanguage, useT } from '../context/LanguageContext';
+import { useContent, useLanguage, useT, useMenu } from '../context/LanguageContext';
 import './Header.css';
 
 export default function Header() {
@@ -11,6 +11,7 @@ export default function Header() {
   const { content } = useContent();
   const { language, setLanguage } = useLanguage();
   const t = useT();
+  const menu = useMenu();
   const location = useLocation();
   const servicesRef = useRef(null);
 
@@ -55,49 +56,57 @@ export default function Header() {
           </Link>
 
           <nav className={`nav ${mobileMenuOpen ? 'nav-open' : ''}`}>
-            {/* Services dropdown */}
-            <div
-              className={`nav-dropdown ${isServicesActive ? 'nav-active' : ''}`}
-              ref={servicesRef}
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
-            >
-              <Link
-                to="/services"
-                className={`nav-link nav-dropdown-trigger ${isServicesActive ? 'nav-active' : ''}`}
-                onClick={(e) => {
-                  // On mobile, toggle dropdown instead of navigating
-                  if (window.innerWidth <= 768) {
-                    e.preventDefault();
-                    setServicesOpen(!servicesOpen);
-                  } else {
-                    closeMobileMenu();
-                  }
-                }}
-              >
-                {t('nav.services')}
-              </Link>
-              <div className={`dropdown-menu ${servicesOpen ? 'dropdown-menu-open' : ''}`}>
-                {content.services.main_services.map((service) => (
+            {/* Menu entries, in the order chosen in the editor */}
+            {menu.map((id) => {
+              if (id === 'services') return (
+                <div
+                  key="services"
+                  className={`nav-dropdown ${isServicesActive ? 'nav-active' : ''}`}
+                  ref={servicesRef}
+                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseLeave={() => setServicesOpen(false)}
+                >
                   <Link
-                    key={service.id}
-                    to={`/services#${service.id}`}
-                    className="dropdown-item"
-                    onClick={closeMobileMenu}
+                    to="/services"
+                    className={`nav-link nav-dropdown-trigger ${isServicesActive ? 'nav-active' : ''}`}
+                    onClick={(e) => {
+                      // On mobile, toggle dropdown instead of navigating
+                      if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        setServicesOpen(!servicesOpen);
+                      } else {
+                        closeMobileMenu();
+                      }
+                    }}
                   >
-                    {service.title}
+                    {t('nav.services')}
                   </Link>
-                ))}
-              </div>
-            </div>
-
-            <Link
-              to="/news"
-              className={`nav-link ${isActive('/news') ? 'nav-active' : ''}`}
-              onClick={closeMobileMenu}
-            >
-              {t('nav.news')}
-            </Link>
+                  <div className={`dropdown-menu ${servicesOpen ? 'dropdown-menu-open' : ''}`}>
+                    {content.services.main_services.map((service) => (
+                      <Link
+                        key={service.id}
+                        to={`/services#${service.id}`}
+                        className="dropdown-item"
+                        onClick={closeMobileMenu}
+                      >
+                        {service.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+              if (id === 'news') return (
+                <Link
+                  key="news"
+                  to="/news"
+                  className={`nav-link ${isActive('/news') ? 'nav-active' : ''}`}
+                  onClick={closeMobileMenu}
+                >
+                  {t('nav.news')}
+                </Link>
+              );
+              return null;
+            })}
 
             {/* Mobile-only: CTA + lang toggle */}
             <div className="mobile-nav-extras">

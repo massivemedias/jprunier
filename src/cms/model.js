@@ -37,6 +37,7 @@ export const PAGE_DOCS = [
       { name: 'cta', title: 'Questions' },
       { name: 'secteurs', title: 'Secteurs' },
       { name: 'decouvrir', title: 'Découvrir' },
+      { name: 'google', title: 'Google' },
     ],
     fields: [
       { name: 'sections', title: 'Ordre et affichage des sections', path: ['home', 'sections'], group: 'ordre' },
@@ -50,6 +51,7 @@ export const PAGE_DOCS = [
       { name: 'cta_section', title: 'Bloc « Des questions ? »', path: ['home', 'cta_section'], group: 'cta' },
       { name: 'secteurs', title: 'Secteurs d’activité', path: ['sectors'], group: 'secteurs' },
       { name: 'discover_cta', title: 'Bloc « Découvrir » (bas de page)', path: ['home', 'discover_cta'], group: 'decouvrir' },
+      { name: 'seo', title: 'Titre et description Google', path: ['seo', 'home'], group: 'google' },
     ],
     legacyFields: [{ name: 'contenu', path: ['home'] }],
   },
@@ -66,6 +68,7 @@ export const PAGE_DOCS = [
       { name: 'crestron', title: 'Crestron' },
       { name: 'expertise', title: 'Expertise' },
       { name: 'certifications', title: 'Certifications' },
+      { name: 'google', title: 'Google' },
     ],
     fields: [
       { name: 'sections', title: 'Ordre et affichage des sections', path: ['services', 'sections'], group: 'ordre' },
@@ -75,6 +78,7 @@ export const PAGE_DOCS = [
       { name: 'crestron_section', title: 'Section Crestron', path: ['services', 'crestron_section'], group: 'crestron' },
       { name: 'expertise', title: 'Expertise', path: ['services', 'expertise'], group: 'expertise' },
       { name: 'certifications_section', title: 'Certifications', path: ['services', 'certifications_section'], group: 'certifications' },
+      { name: 'seo', title: 'Titre et description Google', path: ['seo', 'services'], group: 'google' },
     ],
     legacyFields: [{ name: 'contenu', path: ['services'] }],
   },
@@ -86,10 +90,12 @@ export const PAGE_DOCS = [
     groups: [
       { name: 'banniere', title: 'Bannière' },
       { name: 'entreprise', title: 'Entreprise et bureaux' },
+      { name: 'google', title: 'Google' },
     ],
     fields: [
       { name: 'hero', title: 'Bannière du haut', path: ['hero', 'contact'], group: 'banniere' },
       { name: 'entreprise', title: 'Entreprise, bureaux et courriels', path: ['company'], group: 'entreprise' },
+      { name: 'seo', title: 'Titre et description Google', path: ['seo', 'contact'], group: 'google' },
     ],
   },
   {
@@ -97,7 +103,10 @@ export const PAGE_DOCS = [
     title: 'Nouvelles',
     url: '/news',
     description: 'Bannière de la page. Les publications viennent de LinkedIn automatiquement.',
-    fields: [{ name: 'hero', title: 'Bannière du haut', path: ['hero', 'news'] }],
+    fields: [
+      { name: 'hero', title: 'Bannière du haut', path: ['hero', 'news'] },
+      { name: 'seo', title: 'Titre et description Google', path: ['seo', 'news'] },
+    ],
   },
 ]
 
@@ -130,6 +139,29 @@ export function migrateLegacy(doc) {
 export const UI_DOC = { id: 'textesInterface', title: 'Boutons et titres de sections', url: '/' }
 
 export const ALL_DOC_IDS = [...PAGE_DOCS.map((d) => d.id), UI_DOC.id]
+
+/**
+ * Top menu: entries the editor can reorder or hide, stored in the UI
+ * document as `menu: [{ id, visible }]`. `label` is the UI string key.
+ */
+export const MENU_ENTRIES = [
+  { id: 'services', label: 'nav.services', title: 'Services' },
+  { id: 'news', label: 'nav.news', title: 'Nouvelles' },
+]
+export const defaultMenu = () => MENU_ENTRIES.map((e) => ({ _key: e.id, _type: 'menuItem', id: e.id, visible: true }))
+
+/** Ordered ids of the visible menu entries. Unknown ids are dropped, missing ones added. */
+export function menuFromDocs(docs) {
+  const doc = docs?.find?.((d) => d._id === UI_DOC.id)
+  const list = Array.isArray(doc?.menu) && doc.menu.length ? doc.menu : defaultMenu()
+  const known = new Set(MENU_ENTRIES.map((e) => e.id))
+  const listed = list.filter((m) => m && known.has(m.id))
+  const seen = new Set(listed.map((m) => m.id))
+  return [
+    ...listed.filter((m) => m.visible !== false).map((m) => m.id),
+    ...MENU_ENTRIES.map((e) => e.id).filter((id) => !seen.has(id)),
+  ]
+}
 
 /** Keys whose values are the same in both languages (no FR/EN split). */
 const PLAIN_KEYS = new Set([

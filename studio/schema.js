@@ -5,7 +5,7 @@
  */
 import contentEn from '../src/data/content.json'
 import { uiStrings } from '../src/data/ui-strings.js'
-import { PAGE_DOCS, UI_DOC, augment, getPath, kindOf, localeTypeFor, withoutKeys, HIDDEN_KEYS } from '../src/cms/model.js'
+import { PAGE_DOCS, UI_DOC, MENU_ENTRIES, augment, getPath, kindOf, localeTypeFor, withoutKeys, HIDDEN_KEYS } from '../src/cms/model.js'
 import { Eye, EyeOff } from 'lucide-react'
 import { legacyTypes } from './legacyTypes.js'
 
@@ -29,6 +29,7 @@ const LABELS = {
   mission: 'Mission', vision: 'Vision', values: 'Valeurs', linkedin: 'LinkedIn', github: 'GitHub', partners: 'Partenaires',
   company: 'Entreprise',
   sections: 'Ordre des sections (glisser pour déplacer)', visible: 'Afficher cette section',
+  seo: 'Google', home: 'Accueil', news: 'Nouvelles', contact: 'Contact',
 }
 const humanize = (k) => LABELS[k] || k.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
 
@@ -223,17 +224,46 @@ const uiType = {
   title: UI_DOC.title,
   type: 'document',
   groups: Object.keys(uiGroups).map((group, i) => ({ name: group, title: UI_GROUP_LABELS[group] || group, ...(i === 0 ? { default: true } : {}) })),
-  fields: Object.entries(uiGroups).map(([group, entries]) => ({
-    name: group,
-    title: UI_GROUP_LABELS[group] || group,
-    group,
-    type: 'object',
-    fields: entries.map(({ field, en }) => ({
-      name: field,
-      title: en.length > 60 ? `${en.slice(0, 57)}…` : en,
-      type: en.length > 90 ? 'localeText' : 'localeString',
+  fields: [
+    ...Object.entries(uiGroups).map(([group, entries]) => ({
+      name: group,
+      title: UI_GROUP_LABELS[group] || group,
+      group,
+      type: 'object',
+      fields: entries.map(({ field, en }) => ({
+        name: field,
+        title: en.length > 60 ? `${en.slice(0, 57)}…` : en,
+        type: en.length > 90 ? 'localeText' : 'localeString',
+      })),
     })),
-  })),
+    {
+      name: 'menu',
+      title: 'Ordre du menu',
+      description: 'Glisse une entrée pour changer sa place dans le menu du haut. Clique dessus pour la masquer.',
+      group: 'nav',
+      type: 'array',
+      options: { disableActions: ['add', 'duplicate', 'remove', 'addBefore', 'addAfter', 'copy'] },
+      of: [
+        {
+          type: 'object',
+          name: 'menuItem',
+          title: 'Entrée du menu',
+          fields: [
+            { name: 'id', title: 'Identifiant', type: 'string', hidden: true },
+            { name: 'visible', title: 'Afficher dans le menu', type: 'boolean', initialValue: true },
+          ],
+          preview: {
+            select: { id: 'id', visible: 'visible' },
+            prepare: ({ id, visible }) => ({
+              title: MENU_ENTRIES.find((e) => e.id === id)?.title || id,
+              subtitle: visible === false ? 'Masquée' : 'Affichée',
+              media: visible === false ? EyeOff : Eye,
+            }),
+          },
+        },
+      ],
+    },
+  ],
   preview: { prepare: () => ({ title: UI_DOC.title }) },
 }
 

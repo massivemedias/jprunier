@@ -10,7 +10,8 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-SWM69G6R1P');
+      // Not counted: the editor (/admin) and the page it shows (?cms=1)
+      if (!/^\/admin/.test(location.pathname) && !/[?&]cms=1/.test(location.search)) gtag('config', 'G-SWM69G6R1P');
     </script>
 
     <!-- Favicons -->

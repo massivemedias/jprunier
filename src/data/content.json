@@ -767,5 +767,23 @@
     "Microsoft",
     "QSC",
     "Dante"
-  ]
+  ],
+  "seo": {
+    "home": {
+      "title": "JPrunier Inc. — Crestron Service Provider | AV & AI Integration",
+      "description": "Crestron Service Provider, intelligent AV networking and AI-driven solutions - from design to deployment, across Canada and Europe."
+    },
+    "services": {
+      "title": "Services — Programming, Consulting, Integration | JPrunier",
+      "description": "Crestron programming, AV-IT-AI consulting, audiovisual system administration and integration. CSP specialist across Canada and Europe."
+    },
+    "contact": {
+      "title": "Contact — Montreal & Paris Offices | JPrunier",
+      "description": "Contact JPrunier in Montreal (1055 Rue Lucien-L'Allier) or Paris (10 Rue de Penthièvre). Integrated AV and AI solutions for enterprises."
+    },
+    "news": {
+      "title": "News & Articles | JPrunier",
+      "description": "Latest news, projects and insights from JPrunier on AV-AI integration, events and deployments."
+    }
+  }
 }
