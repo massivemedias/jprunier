@@ -1,6 +1,7 @@
 {
   "trailingSlash": false,
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "admin.jprunier.com" }], "destination": "https://jprunier.com/admin", "permanent": false },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/home/", "destination": "/", "permanent": true },
     { "source": "/contact/", "destination": "/contact", "permanent": true },

@@ -6,6 +6,7 @@
 import contentEn from '../src/data/content.json'
 import { uiStrings } from '../src/data/ui-strings.js'
 import { PAGE_DOCS, UI_DOC, augment, getPath, kindOf, localeTypeFor, withoutKeys, HIDDEN_KEYS } from '../src/cms/model.js'
+import { Eye, EyeOff } from 'lucide-react'
 import { legacyTypes } from './legacyTypes.js'
 
 /* French labels for the JSON keys. Unknown keys are humanized. */
@@ -45,6 +46,36 @@ function mergedItemShape(items) {
   return shape
 }
 
+/** "Ordre des sections": drag to reorder, switch to show or hide. */
+function sectionsField(base) {
+  return {
+    ...base,
+    type: 'array',
+    description: 'Glisse une section (poignée à gauche) pour changer sa place sur la page. Clique dessus et décoche « Afficher » pour la masquer.',
+    options: { disableActions: ['add', 'duplicate', 'remove', 'addBefore', 'addAfter', 'copy'] },
+    of: [
+      {
+        type: 'object',
+        name: 'item',
+        title: 'Section',
+        fields: [
+          { name: 'id', title: 'Identifiant', type: 'string', hidden: true },
+          { name: 'name', title: 'Nom de la section', type: 'localeString', readOnly: true },
+          { name: 'visible', title: 'Afficher cette section', type: 'boolean', initialValue: true },
+        ],
+        preview: {
+          select: { t: 'name.fr', visible: 'visible' },
+          prepare: ({ t, visible }) => ({
+            title: t || '(section)',
+            subtitle: visible === false ? 'Masquée' : 'Affichée',
+            media: visible === false ? EyeOff : Eye,
+          }),
+        },
+      },
+    ],
+  }
+}
+
 function fieldFor(key, value, depth = 0) {
   const base = { name: key, title: humanize(key), ...(HIDDEN_KEYS.has(key) ? { hidden: true } : {}) }
   const kind = kindOf(key, value)
@@ -65,15 +96,10 @@ function fieldFor(key, value, depth = 0) {
       const shape = mergedItemShape(value)
       const previewKey = PREVIEW_KEYS.find((k) => k in shape)
       const previewKind = previewKey ? kindOf(previewKey, shape[previewKey]) : null
+      if (key === 'sections') return sectionsField(base)
       return {
         ...base,
         type: 'array',
-        ...(key === 'sections'
-          ? {
-              description: 'Glisse les sections pour changer leur ordre sur la page. Décoche « Afficher » pour masquer une section.',
-              options: { disableActions: ['add', 'duplicate', 'remove', 'addBefore', 'addAfter', 'copy'] },
-            }
-          : {}),
         of: [
           {
             type: 'object',
@@ -162,15 +188,23 @@ const pageTypes = PAGE_DOCS.map((doc) => ({
   name: doc.id,
   title: doc.title,
   type: 'document',
-  fields: doc.fields.map((f) => {
-    const field = fieldFor(f.path[f.path.length - 1], withoutKeys(getPath(content, f.path), f.omit))
-    return {
-      ...field,
-      name: f.name,
-      title: f.title,
-      ...(field.type === 'object' ? { options: { ...field.options, collapsed: false } } : {}),
-    }
-  }),
+  ...(doc.groups
+    ? { groups: doc.groups.map((g, i) => ({ ...g, ...(i === 0 ? { default: true } : {}) })) }
+    : {}),
+  fields: [
+    ...doc.fields.map((f) => {
+      const field = fieldFor(f.path[f.path.length - 1], withoutKeys(getPath(content, f.path), f.omit))
+      return {
+        ...field,
+        name: f.name,
+        title: f.title,
+        ...(f.group ? { group: f.group } : {}),
+        ...(field.type === 'object' ? { options: { ...field.options, collapsible: false } } : {}),
+      }
+    }),
+    // Shape of the first editor version, kept hidden until migrated
+    ...(doc.legacyFields || []).map((lf) => ({ name: lf.name, type: 'object', hidden: true, fields: [{ name: 'x', type: 'string' }], options: {} })),
+  ],
   preview: { prepare: () => ({ title: doc.title }) },
 }))
 
@@ -187,11 +221,12 @@ const uiType = {
   name: UI_DOC.id,
   title: UI_DOC.title,
   type: 'document',
+  groups: Object.keys(uiGroups).map((group, i) => ({ name: group, title: UI_GROUP_LABELS[group] || group, ...(i === 0 ? { default: true } : {}) })),
   fields: Object.entries(uiGroups).map(([group, entries]) => ({
     name: group,
     title: UI_GROUP_LABELS[group] || group,
+    group,
     type: 'object',
-    options: { collapsible: true, collapsed: true },
     fields: entries.map(({ field, en }) => ({
       name: field,
       title: en.length > 60 ? `${en.slice(0, 57)}…` : en,
