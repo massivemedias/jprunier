@@ -100,7 +100,7 @@ function PageCard({ entry, status, onEdit }) {
     <Card padding={4} radius={4} border shadow={1} style={{ display: 'flex', flexDirection: 'column' }}>
       <Flex gap={3} align="flex-start">
         <IconBubble icon={ICONS[entry.id]} />
-        <Stack space={3} flex={1}>
+        <Stack gap={3} flex={1}>
           <Flex align="center" gap={2} wrap="wrap">
             <Text size={3} weight="semibold">
               {entry.title}
@@ -143,7 +143,7 @@ function Tip({ icon: Icon, title, children }) {
       <Box style={{ color: BRAND.violetLight, paddingTop: 2 }}>
         <Icon size={18} strokeWidth={1.8} />
       </Box>
-      <Stack space={2} flex={1}>
+      <Stack gap={2} flex={1}>
         <Text size={1} weight="semibold">
           {title}
         </Text>
@@ -205,7 +205,7 @@ export function Dashboard() {
   return (
     <Box style={{ height: '100%', overflow: 'auto' }}>
       <Box padding={[4, 5, 6]} style={{ maxWidth: 1180, margin: '0 auto' }}>
-        <Stack space={5}>
+        <Stack gap={5}>
           {/* Header */}
           <Card
             radius={5}
@@ -217,7 +217,7 @@ export function Dashboard() {
             scheme="dark"
           >
             <Flex gap={4} align={['flex-start', 'center']} direction={['column', 'row']}>
-              <Stack space={4} flex={1}>
+              <Stack gap={4} flex={1}>
                 <Text size={1} weight="semibold" style={{ color: BRAND.violetLight, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                   Éditeur du site
                 </Text>
@@ -247,7 +247,7 @@ export function Dashboard() {
             <Card padding={4} radius={4} tone="caution" border>
               <Flex gap={4} align="center" wrap="wrap">
                 <Box flex={1}>
-                  <Stack space={2}>
+                  <Stack gap={2}>
                     <Text weight="semibold">Une étape avant de commencer</Text>
                     <Text size={1} muted>
                       Copie le contenu actuel du site dans l’éditeur (rien n’est effacé, les modifications déjà faites sont
@@ -272,7 +272,7 @@ export function Dashboard() {
           )}
 
           {/* Pages */}
-          <Stack space={3}>
+          <Stack gap={3}>
             <Text size={1} weight="semibold" muted style={{ textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Les pages du site
             </Text>
@@ -292,7 +292,7 @@ export function Dashboard() {
           {/* Help */}
           <Grid columns={[1, 1, 2]} gap={4}>
             <Card padding={5} radius={4} border>
-              <Stack space={4}>
+              <Stack gap={4}>
                 <Text size={2} weight="semibold">
                   Comment ça marche
                 </Text>
@@ -318,7 +318,7 @@ export function Dashboard() {
                     >
                       {i + 1}
                     </Flex>
-                    <Stack space={2} flex={1}>
+                    <Stack gap={2} flex={1}>
                       <Text size={1} weight="semibold">
                         {title}
                       </Text>
@@ -331,7 +331,7 @@ export function Dashboard() {
               </Stack>
             </Card>
             <Card padding={5} radius={4} border>
-              <Stack space={4}>
+              <Stack gap={4}>
                 <Text size={2} weight="semibold">
                   Astuces
                 </Text>

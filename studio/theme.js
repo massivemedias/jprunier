@@ -20,8 +20,9 @@ export const theme = buildLegacyTheme({
   '--white': BRAND.offWhite,
   '--gray': BRAND.gray,
   '--gray-base': BRAND.grayDark,
-  '--component-bg': '#FFFFFF',
-  '--component-text-color': '#101828',
+  // Dark editor, like the site (the legacy theme builds both schemes from these)
+  '--component-bg': BRAND.navy,
+  '--component-text-color': BRAND.offWhite,
   '--brand-primary': BRAND.violet,
   '--default-button-color': BRAND.grayDark,
   '--default-button-primary-color': BRAND.violet,

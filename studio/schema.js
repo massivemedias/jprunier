@@ -145,6 +145,7 @@ const localeText = {
   name: 'localeText',
   title: 'Texte',
   type: 'object',
+  options: { columns: 2 },
   fields: [
     { name: 'fr', title: 'Français', type: 'text', rows: 4 },
     { name: 'en', title: 'English', type: 'text', rows: 4 },
