@@ -13,46 +13,119 @@
 export const PROJECT_ID = '1zpbhz6g'
 export const DATASET = 'production'
 
-/** Singleton documents shown in the Studio, one per page of the site. */
+/**
+ * Singleton documents shown in the Studio, one per page of the site.
+ * Each field is one block of the page, in page order, and gets its own tab
+ * (group) in the editor. `legacyFields` are the shapes used by the first
+ * version of the editor: still read by the site, migrated by the dashboard.
+ */
 export const PAGE_DOCS = [
   {
     id: 'pageAccueil',
     title: 'Accueil',
     url: '/',
-    fields: [
-      { name: 'sections', title: 'Ordre et affichage des sections', path: ['home', 'sections'] },
-      { name: 'hero', title: 'Bannière du haut', path: ['hero', 'home'] },
-      { name: 'contenu', title: 'Contenu de la page', path: ['home'], omit: ['sections'] },
-      { name: 'apropos', title: 'Section À propos', path: ['about'] },
-      { name: 'secteurs', title: 'Secteurs d’activité', path: ['sectors'] },
+    description: 'Bannière, passerelle, à propos, technologies, services, expertise, secteurs et appels à l’action.',
+    groups: [
+      { name: 'ordre', title: 'Ordre des sections' },
+      { name: 'banniere', title: 'Bannière' },
+      { name: 'passerelle', title: 'Passerelle' },
+      { name: 'apropos', title: 'À propos' },
+      { name: 'technos', title: 'Technologies' },
+      { name: 'services', title: 'Services' },
+      { name: 'connecter', title: 'Connecter' },
+      { name: 'expertise', title: 'Expertise' },
+      { name: 'cta', title: 'Questions' },
+      { name: 'secteurs', title: 'Secteurs' },
+      { name: 'decouvrir', title: 'Découvrir' },
     ],
+    fields: [
+      { name: 'sections', title: 'Ordre et affichage des sections', path: ['home', 'sections'], group: 'ordre' },
+      { name: 'hero', title: 'Bannière du haut', path: ['hero', 'home'], group: 'banniere' },
+      { name: 'gateway', title: 'Bloc « Votre passerelle technique »', path: ['home', 'gateway'], group: 'passerelle' },
+      { name: 'apropos', title: 'À propos, mission, vision et valeurs', path: ['about'], group: 'apropos' },
+      { name: 'tech_partners', title: 'Logos des partenaires technologiques', path: ['home', 'tech_partners'], group: 'technos' },
+      { name: 'services_intro', title: 'Introduction des services', path: ['home', 'services_intro'], group: 'services' },
+      { name: 'connecting_items', title: 'Blocs « Connecter »', path: ['home', 'connecting_items'], group: 'connecter' },
+      { name: 'expertise_items', title: 'Blocs d’expertise', path: ['home', 'expertise_items'], group: 'expertise' },
+      { name: 'cta_section', title: 'Bloc « Des questions ? »', path: ['home', 'cta_section'], group: 'cta' },
+      { name: 'secteurs', title: 'Secteurs d’activité', path: ['sectors'], group: 'secteurs' },
+      { name: 'discover_cta', title: 'Bloc « Découvrir » (bas de page)', path: ['home', 'discover_cta'], group: 'decouvrir' },
+    ],
+    legacyFields: [{ name: 'contenu', path: ['home'] }],
   },
   {
     id: 'pageServices',
     title: 'Services',
     url: '/services',
-    fields: [
-      { name: 'sections', title: 'Ordre et affichage des sections', path: ['services', 'sections'] },
-      { name: 'hero', title: 'Bannière du haut', path: ['hero', 'services'] },
-      { name: 'contenu', title: 'Contenu de la page', path: ['services'], omit: ['sections'] },
+    description: 'Les 4 services, Crestron, expertise, certifications et brochure.',
+    groups: [
+      { name: 'ordre', title: 'Ordre des sections' },
+      { name: 'banniere', title: 'Bannière' },
+      { name: 'intro', title: 'Introduction' },
+      { name: 'services', title: 'Les 4 services' },
+      { name: 'crestron', title: 'Crestron' },
+      { name: 'expertise', title: 'Expertise' },
+      { name: 'certifications', title: 'Certifications' },
     ],
+    fields: [
+      { name: 'sections', title: 'Ordre et affichage des sections', path: ['services', 'sections'], group: 'ordre' },
+      { name: 'hero', title: 'Bannière du haut', path: ['hero', 'services'], group: 'banniere' },
+      { name: 'intro', title: 'Introduction de la page', path: ['services', 'intro'], group: 'intro' },
+      { name: 'main_services', title: 'Les services', path: ['services', 'main_services'], group: 'services' },
+      { name: 'crestron_section', title: 'Section Crestron', path: ['services', 'crestron_section'], group: 'crestron' },
+      { name: 'expertise', title: 'Expertise', path: ['services', 'expertise'], group: 'expertise' },
+      { name: 'certifications_section', title: 'Certifications', path: ['services', 'certifications_section'], group: 'certifications' },
+    ],
+    legacyFields: [{ name: 'contenu', path: ['services'] }],
   },
   {
     id: 'pageContact',
     title: 'Contact et coordonnées',
     url: '/contact',
+    description: 'Bannière, bureaux de Montréal et Paris, téléphones, courriels et réseaux.',
+    groups: [
+      { name: 'banniere', title: 'Bannière' },
+      { name: 'entreprise', title: 'Entreprise et bureaux' },
+    ],
     fields: [
-      { name: 'hero', title: 'Bannière du haut', path: ['hero', 'contact'] },
-      { name: 'entreprise', title: 'Entreprise, bureaux et courriels', path: ['company'] },
+      { name: 'hero', title: 'Bannière du haut', path: ['hero', 'contact'], group: 'banniere' },
+      { name: 'entreprise', title: 'Entreprise, bureaux et courriels', path: ['company'], group: 'entreprise' },
     ],
   },
   {
     id: 'pageNouvelles',
     title: 'Nouvelles',
     url: '/news',
+    description: 'Bannière de la page. Les publications viennent de LinkedIn automatiquement.',
     fields: [{ name: 'hero', title: 'Bannière du haut', path: ['hero', 'news'] }],
   },
 ]
+
+/** Values of the first editor version that a page document still holds. */
+export function legacyFieldsIn(doc) {
+  const def = PAGE_DOCS.find((d) => d.id === doc?._id?.replace(/^drafts\./, ''))
+  return (def?.legacyFields || []).filter((f) => doc?.[f.name] !== undefined)
+}
+
+/** Patch that moves a legacy value into the current fields: { set, unset }. */
+export function migrateLegacy(doc) {
+  const def = PAGE_DOCS.find((d) => d.id === doc._id.replace(/^drafts\./, ''))
+  const set = {}
+  const unset = []
+  for (const lf of def?.legacyFields || []) {
+    const old = doc[lf.name]
+    if (old === undefined) continue
+    for (const f of def.fields) {
+      // a current field that lived inside the legacy object: same path prefix
+      const prefixOk = lf.path.every((k, i) => f.path[i] === k) && f.path.length === lf.path.length + 1
+      if (!prefixOk) continue
+      const v = old[f.path[f.path.length - 1]]
+      if (v !== undefined && doc[f.name] === undefined) set[f.name] = v
+    }
+    unset.push(lf.name)
+  }
+  return { set, unset }
+}
 
 export const UI_DOC = { id: 'textesInterface', title: 'Boutons et titres de sections', url: '/' }
 
@@ -251,7 +324,7 @@ export function applyPageDocs(content, docs, lang) {
   for (const def of PAGE_DOCS) {
     const doc = docs.find((d) => d._id === def.id)
     if (!doc) continue
-    for (const f of def.fields) {
+    for (const f of [...(def.legacyFields || []), ...def.fields]) {
       if (doc[f.name] === undefined) continue
       const plain = fromSanity(doc[f.name], lang)
       if (plain === undefined) continue

@@ -1,16 +1,28 @@
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { frFRLocale } from '@sanity/locale-fr-fr'
-import { Home as HomeIcon, Briefcase as CaseIcon, Mail as EnvelopeIcon, Newspaper as BulbOutlineIcon, Pencil as EditIcon, Rocket as RocketIcon, Type as TextIcon } from 'lucide-react'
+import {
+  Briefcase as CaseIcon,
+  Eye as EyeIcon,
+  Home as HomeIcon,
+  LayoutDashboard as DashboardIcon,
+  Mail as EnvelopeIcon,
+  Newspaper as NewsIcon,
+  Pencil as EditIcon,
+  Type as TextIcon,
+} from 'lucide-react'
 
 import { PROJECT_ID, DATASET, PAGE_DOCS, UI_DOC } from '../src/cms/model.js'
 import { schemaTypes, singletonTypes } from './schema.js'
 import { legacyTypeNames } from './legacyTypes.js'
-import { ImportTool } from './ImportTool.jsx'
+import { Dashboard } from './Dashboard.jsx'
 import { makePagePreview } from './PagePreview.jsx'
+import { JPIcon } from './Brand.jsx'
+import { theme } from './theme.js'
 
-const ICONS = { pageAccueil: HomeIcon, pageServices: CaseIcon, pageContact: EnvelopeIcon, pageNouvelles: BulbOutlineIcon }
+const ICONS = { pageAccueil: HomeIcon, pageServices: CaseIcon, pageContact: EnvelopeIcon, pageNouvelles: NewsIcon }
 const SINGLETON_ACTIONS = new Set(['publish', 'discardChanges', 'restore'])
+const HIDDEN_TOOLS = new Set(['releases', 'tasks', 'schedules', 'scheduled-publishing'])
 
 const singleton = (S, doc, icon) =>
   S.listItem()
@@ -24,20 +36,25 @@ const singleton = (S, doc, icon) =>
         .title(doc.title)
         .views([
           S.view.form().title('Modifier').icon(EditIcon),
-          S.view.component(makePagePreview(doc.url)).title('Voir la page'),
+          S.view.component(makePagePreview(doc.url)).title('Voir la page').icon(EyeIcon),
         ]),
     )
 
 export function createConfig(basePath = '/') {
   return defineConfig({
     name: 'jprunier',
-    title: 'JPrunier - Édition du site',
+    title: 'JPrunier',
+    subtitle: 'Éditeur du site',
+    icon: JPIcon,
+    theme,
     projectId: PROJECT_ID,
     dataset: DATASET,
     basePath,
     plugins: [
       structureTool({
+        name: 'contenu',
         title: 'Contenu',
+        icon: EditIcon,
         structure: (S) =>
           S.list()
             .title('Pages du site')
@@ -49,10 +66,16 @@ export function createConfig(basePath = '/') {
       }),
       frFRLocale(),
     ],
+    // Dashboard first: it is the screen shown after login
     tools: (prev) => [
-      ...prev,
-      { name: 'mise-en-route', title: 'Mise en route', icon: RocketIcon, component: ImportTool },
+      { name: 'accueil', title: 'Accueil', icon: DashboardIcon, component: Dashboard },
+      ...prev.filter((t) => !HIDDEN_TOOLS.has(t.name)),
     ],
+    // Team or paid-plan features that only add noise for a one-person site
+    releases: { enabled: false },
+    tasks: { enabled: false },
+    scheduledDrafts: { enabled: false },
+    announcements: { enabled: false },
     schema: {
       types: schemaTypes,
       // No "create new" for pages (one document per page) nor for the old types
