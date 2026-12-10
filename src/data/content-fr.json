@@ -140,7 +140,69 @@
       "title": "Prêt à transformer votre environnement ?",
       "subtitle": "Discutons de la façon dont JPrunier peut enrichir votre espace avec des solutions AV intelligentes.",
       "button": "Planifier une consultation"
-    }
+    },
+    "sections": [
+      {
+        "id": "gateway",
+        "name": "Passerelle technique",
+        "visible": true
+      },
+      {
+        "id": "about",
+        "name": "À propos",
+        "visible": true
+      },
+      {
+        "id": "values",
+        "name": "Valeurs de l’entreprise",
+        "visible": true
+      },
+      {
+        "id": "technologies",
+        "name": "Technologies (logos partenaires)",
+        "visible": true
+      },
+      {
+        "id": "services",
+        "name": "Services technologiques",
+        "visible": true
+      },
+      {
+        "id": "audiovisual",
+        "name": "Expertise audiovisuelle",
+        "visible": true
+      },
+      {
+        "id": "aiav",
+        "name": "Convergence IA et AV",
+        "visible": true
+      },
+      {
+        "id": "connecting",
+        "name": "Connecter les espaces (accordéon)",
+        "visible": true
+      },
+      {
+        "id": "expertise",
+        "name": "Expertise de confiance",
+        "visible": true
+      },
+      {
+        "id": "cta",
+        "name": "Bannière appel à l’action",
+        "visible": true
+      },
+      {
+        "id": "sectors",
+        "name": "Secteurs d’activité",
+        "visible": true
+      },
+      {
+        "id": "discover",
+        "name": "Bloc Découvrir",
+        "visible": true
+      }
+    ]
   },
   "about": {
     "intro_left": "Fondée à Montréal en 2021, **JPrunier Inc.** se spécialise dans la **programmation, l'intégration et la conception de systèmes technologiques avancés** qui relient les mondes de l'audiovisuel, des technologies de l'information et de l'intelligence artificielle.\n\nNous créons des **connexions transparentes entre les environnements numériques et physiques**, guidés par la performance, la fiabilité et la simplicité d'utilisation.",
@@ -638,7 +700,44 @@
           "issuer": "QSC"
         }
       ]
-    }
+    },
+    "sections": [
+      {
+        "id": "csp",
+        "name": "Bandeau Crestron CSP",
+        "visible": true
+      },
+      {
+        "id": "services",
+        "name": "Les services (détail)",
+        "visible": true
+      },
+      {
+        "id": "crestron",
+        "name": "Spécialiste Crestron",
+        "visible": true
+      },
+      {
+        "id": "brochure",
+        "name": "Brochure à télécharger",
+        "visible": true
+      },
+      {
+        "id": "aiav",
+        "name": "Passerelle IA-AV",
+        "visible": true
+      },
+      {
+        "id": "certifications",
+        "name": "Certifications",
+        "visible": true
+      },
+      {
+        "id": "warranty",
+        "name": "Garantie",
+        "visible": true
+      }
+    ]
   },
   "sectors": [
     {

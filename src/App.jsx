@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { LanguageProvider } from './context/LanguageContext';
@@ -11,12 +12,23 @@ import Contact from './pages/Contact';
 import News from './pages/News';
 import './styles/global.css';
 
+// Sanity Studio (content editor) at /admin, loaded only when visited
+const StudioPage = lazy(() => import('./studio/StudioPage'));
+
 function ServiceRedirect() {
   const { serviceId } = useParams();
   return <Navigate to={`/services#${serviceId}`} replace />;
 }
 
 function App() {
+  if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
+    return (
+      <Suspense fallback={<div style={{ padding: 40, fontFamily: 'system-ui' }}>Chargement de l’éditeur…</div>}>
+        <StudioPage />
+      </Suspense>
+    );
+  }
+
   return (
     <HelmetProvider>
       <LanguageProvider>

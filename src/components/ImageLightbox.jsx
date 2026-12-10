@@ -74,7 +74,7 @@ export default function ImageLightbox({
             key={src}
           >
             <img
-              src={`${base}${src.replace(/^\//, '')}`}
+              src={/^https?:\/\//.test(src) ? src : `${base}${src.replace(/^\//, '')}`}
               alt={alt}
               className="lightbox-image"
             />
